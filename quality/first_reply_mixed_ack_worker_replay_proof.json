@@ -1,0 +1,12 @@
+{
+  "replay_session_dir": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-mixed-ack-replay-proof/mixed-ack-replay-6aacc9",
+  "replay_session_id": "mixed-ack-replay-6aacc9",
+  "artifact": {
+    "processed_file": "rtp-0002-decode.wav",
+    "transcript": "Так.",
+    "assistant_reply": "Добре, дякую. Тоді коротко по доставці: Нова пошта чи Укрпошта?",
+    "assistant_wav_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-mixed-ack-replay-proof/mixed-ack-replay-6aacc9/media/assistant-turn-01.wav"
+  },
+  "worker_turns_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-mixed-ack-replay-proof/mixed-ack-replay-6aacc9/worker-turns.jsonl",
+  "segment_journal_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-mixed-ack-replay-proof/mixed-ack-replay-6aacc9/segment-journal.jsonl"
+}

@@ -1,0 +1,68 @@
+{
+  "attempts": [
+    {
+      "case_id": "order-confirm-mixed-ack-proof-1",
+      "case_kind": "controlled_live",
+      "session_dir": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-order-confirm-mixed-ack-proof/sip-obs-live-controlled-rollout-order-confirm-mixed-ack-proof-1-811441",
+      "source_session_dir": null,
+      "expected_action": "confirm_order",
+      "actual_action": "confirm_order",
+      "action_ok": true,
+      "turn_index": 1,
+      "transcript": "Так.",
+      "assistant_reply": "Добре, дякую. Тоді коротко по доставці: Нова пошта чи Укрпошта?",
+      "audio_seen_to_transcript_seconds": null,
+      "transcript_to_session_reply_done_seconds": null,
+      "session_reply_done_to_audible_start_seconds": 1.5064928531646729,
+      "end_to_end_seconds": null,
+      "turn_payload": {
+        "turn_index": 1,
+        "last_event_type": "call_closed",
+        "last_event_at": 1779976761.1345682,
+        "segment_policy_accepted_at": 1779976721.299873,
+        "audio_dump": "rtp-0003-decode.wav",
+        "latency_split": {
+          "audio_seen_at": null,
+          "first_partial_at": null,
+          "final_transcript_at": null,
+          "committed_at": null,
+          "session_reply_done_at": 1779976721.339228,
+          "tts_ready_at": 1779976722.635719,
+          "session_reply_done_at__to__tts_ready_at": 1.2964911460876465,
+          "wav_ready_at": 1779976722.752897,
+          "tts_ready_at__to__wav_ready_at": 0.11717796325683594,
+          "spool_updated_at": 1779976722.755055,
+          "wav_ready_at__to__spool_updated_at": 0.002157926559448242,
+          "ausrc_switch_confirmed_at": 1779976722.8457208,
+          "spool_updated_at__to__ausrc_switch_confirmed_at": 0.09066581726074219,
+          "end_to_end_seconds": 1.5064928531646729
+        },
+        "session_reply_done_at": 1779976721.339228,
+        "assistant_reply_ready_at": 1779976721.339228,
+        "tts_ready_at": 1779976722.635719,
+        "assistant_mp3_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-order-confirm-mixed-ack-proof/sip-obs-live-controlled-rollout-order-confirm-mixed-ack-proof-1-811441/media/assistant-turn-01.mp3",
+        "wav_ready_at": 1779976722.752897,
+        "assistant_wav_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-order-confirm-mixed-ack-proof/sip-obs-live-controlled-rollout-order-confirm-mixed-ack-proof-1-811441/media/assistant-turn-01.wav",
+        "spool_updated_at": 1779976722.755055,
+        "latest_assistant_wav_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-order-confirm-mixed-ack-proof/sip-obs-live-controlled-rollout-order-confirm-mixed-ack-proof-1-811441/media/playback-spool/latest-assistant.wav",
+        "ausrc_switch_requested_at": 1779976722.8442516,
+        "followup_command": "ausrc",
+        "followup_params": "aufile,/tmp/binotel-sip-obs-live-controlled-rollout-order-confirm-mixed-ack-proof-1-811441-tx.wav",
+        "ausrc_switch_confirmed_at": 1779976722.8457208,
+        "assistant_audible_start_est_at": 1779976722.8457208,
+        "call_closed_at": 1779976761.1345682,
+        "source": "process_teardown"
+      },
+      "dial_target": "0662315413",
+      "order_id": "order-control-0662315413-a87149",
+      "general_call_id": "gc-live-controlled-rollout-e88d2c",
+      "worker_error": null,
+      "rtp_sniffer_files": [
+        "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-order-confirm-mixed-ack-proof/sip-obs-live-controlled-rollout-order-confirm-mixed-ack-proof-1-811441/baresip-dumps/rtp-0001-decode.wav",
+        "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-order-confirm-mixed-ack-proof/sip-obs-live-controlled-rollout-order-confirm-mixed-ack-proof-1-811441/baresip-dumps/rtp-0002-decode.wav",
+        "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-order-confirm-mixed-ack-proof/sip-obs-live-controlled-rollout-order-confirm-mixed-ack-proof-1-811441/baresip-dumps/rtp-0003-decode.wav"
+      ],
+      "attempt": 1
+    }
+  ]
+}

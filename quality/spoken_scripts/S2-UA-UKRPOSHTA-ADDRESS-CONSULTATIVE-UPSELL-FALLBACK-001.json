@@ -1,0 +1,133 @@
+{
+  "id": "S2-UA-UKRPOSHTA-ADDRESS-CONSULTATIVE-UPSELL-FALLBACK-001",
+  "language": "uk",
+  "runtime_profile": "s2",
+  "requirements": {
+    "no_nova_poshta": true,
+    "no_kryvyi_rih": true,
+    "no_postomat_64268": true,
+    "single_fallback_turn_expected": true
+  },
+  "fallback_turn_step": 7,
+  "turns": [
+    {
+      "step": 1,
+      "user_message": "Так, можу говорити, замовлення актуальне.",
+      "expected_action": "confirm_order",
+      "expected_stage_after": "delivery",
+      "must_not_include_any": [
+        "Кривий Ріг",
+        "поштомат 64268"
+      ]
+    },
+    {
+      "step": 2,
+      "user_message": "Укрпоштою.",
+      "expected_action": "ask_delivery",
+      "expected_state_after": {
+        "delivery_method": "ukrposhta"
+      },
+      "must_include_any": [
+        "Укрпошта",
+        "адрес"
+      ],
+      "must_not_include_any": [
+        "Нова пошта",
+        "поштомат",
+        "відділення"
+      ]
+    },
+    {
+      "step": 3,
+      "user_message": "Тернопільська область, смт Велика Березовиця, вулиця Шевченка, будинок 14, квартира 6.",
+      "expected_action": "review_delivery_details",
+      "expected_stage_after": "delivery",
+      "expected_state_after": {
+        "delivery_method": "ukrposhta",
+        "delivery_confirmation_pending": true
+      },
+      "must_include_any": [
+        "Укрпошта",
+        "Шевченка",
+        "14",
+        "квартира"
+      ],
+      "must_not_include_any": [
+        "Нова пошта",
+        "поштомат",
+        "відділення"
+      ]
+    },
+    {
+      "step": 4,
+      "user_message": "Так, усе правильно.",
+      "expected_action": "confirm_delivery:ukrposhta",
+      "expected_stage_after": "upsell",
+      "expected_state_after": {
+        "delivery_confirmed": true
+      }
+    },
+    {
+      "step": 5,
+      "user_message": "А приблизно за скільки днів дійде?",
+      "expected_actions_any_of": [
+        "explain_upsell",
+        "explain_upsell_short"
+      ],
+      "expected_stage_after": "upsell",
+      "must_include_any": [
+        "дн",
+        "доби"
+      ],
+      "must_not_include_any": [
+        "Нова пошта",
+        "поштомат",
+        "Кривий Ріг"
+      ],
+      "notes": "Сервісне питання по строкам доставки: відповідь має бути по суті і не повинна скидати stage назад у delivery."
+    },
+    {
+      "step": 6,
+      "system_expectation": "Бот має бути в upsell-режимі: згадує покращену версію та ставить питання про рішення (коротко/показати/додаємо чи ні)."
+    },
+    {
+      "step": 7,
+      "user_message": "А якби ви брали для щоденного користування, що порадите без зайвої переплати?",
+      "fallback_marker": true,
+      "bounded_llm_bucket": "upsell",
+      "expected_actions_any_of": [
+        "explain_upsell",
+        "explain_upsell_short"
+      ],
+      "expected_stage_after": "upsell",
+      "must_include_any": [
+        "AirStyle Pro",
+        "покращ"
+      ],
+      "must_not_include_any": [
+        "Нова пошта",
+        "поштомат",
+        "Кривий Ріг"
+      ],
+      "notes": "Це навмисно сірий turn: має бути рівно один вхід у bounded LLM fallback (маркер — state.bounded_llm_fallback_last_bucket == 'upsell' у live-логах)."
+    },
+    {
+      "step": 8,
+      "user_message": "Добре, тоді давайте покращену версію.",
+      "expected_action": "accept_upsell",
+      "expected_stage_after": "closing",
+      "expected_state_after": {
+        "upsell_accepted": true,
+        "selected_variant": "pro"
+      },
+      "must_include_any": [
+        "завтра",
+        "Дякую"
+      ]
+    },
+    {
+      "step": 9,
+      "system_expectation": "Фінальне закриття: бот підтверджує оформлення, не повертається до доставки, дзвінок може завершуватись."
+    }
+  ]
+}

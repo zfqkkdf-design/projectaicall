@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Порівняння Голосів</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #1d2433;
+    }
+    .page {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+    }
+    .panel {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+    .section {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    select, button, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    button.secondary {
+      background: #0f172a;
+    }
+    button.ghost {
+      background: #475569;
+    }
+    .chat {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 540px;
+    }
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      min-height: 360px;
+    }
+    .message {
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      max-width: 88%;
+      white-space: pre-wrap;
+    }
+    .assistant {
+      background: #dbeafe;
+    }
+    .user {
+      background: #dcfce7;
+      margin-left: auto;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+    .row > * {
+      flex: 1;
+    }
+    .hint {
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 13px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    .chat-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .muted {
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      margin-bottom: 10px;
+    }
+    .checklist {
+      margin: 0;
+      padding-left: 18px;
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+      .row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="panel">
+      <h1>Порівняння Голосів</h1>
+      <p class="hint">Тут замовник може просто послухати різні голоси, сказати кілька фраз у мікрофон і вибрати, який голос подобається найбільше.</p>
+
+      <div class="field">
+        <label for="elevenVoice">Оберіть голос</label>
+        <select id="elevenVoice"></select>
+        <p class="muted" id="voicesInfo">Завантажую доступні голоси...</p>
+      </div>
+
+      <div class="row">
+        <button id="startHumanVoiceBtn" class="secondary" type="button">Почати тест</button>
+        <button id="restartBtn" class="ghost" type="button">Почати заново</button>
+      </div>
+
+      <div class="row" style="margin-top: 12px;">
+        <button id="recordBtn" type="button">Сказати відповідь</button>
+        <button id="stopRecordBtn" class="ghost" type="button">Зупинити</button>
+      </div>
+
+      <div class="row" style="margin-top: 12px;">
+        <button id="speakLastBtn" class="ghost" type="button">Повторити останню відповідь</button>
+      </div>
+
+      <div class="status" id="humanVoiceStatus">Оберіть голос і натисніть `Почати тест`.</div>
+
+      <div class="section">
+        <div class="tag">Що оцінити</div>
+        <ul class="checklist">
+          <li>Який голос звучить природніше</li>
+          <li>Який голос викликає більше довіри</li>
+          <li>Чи є небажаний акцент</li>
+          <li>Що хочеться підправити в подачі</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel chat">
+      <h2>Діалог</h2>
+      <div id="messages" class="messages"></div>
+      <div class="chat-controls">
+        <div class="field" style="margin-bottom: 0;">
+          <label for="manualReply">Відповідь клієнта текстом</label>
+          <textarea id="manualReply" placeholder="Наприклад: Так, підтверджую. Скільки до сплати?"></textarea>
+          <p class="muted">Можна вставити репліку вручну і відправити без мікрофона. Швидка відправка: `Ctrl+Enter`.</p>
+        </div>
+        <button id="sendManualReplyBtn" type="button">Надіслати текстом</button>
+      </div>
+      <div class="status">Для чесного порівняння проговоріть на кожному голосі однакові фрази: `Добрий день`, `Мені дорого`, `Я подумаю`, `А яка різниця між моделями?`.</div>
+      <audio id="assistantAudio" controls style="width: 100%;"></audio>
+    </section>
+  </div>
+
+  <script>
+    const messagesEl = document.getElementById("messages");
+    const humanVoiceStatusEl = document.getElementById("humanVoiceStatus");
+    const voicesInfoEl = document.getElementById("voicesInfo");
+    const speakLastBtn = document.getElementById("speakLastBtn");
+    const startHumanVoiceBtn = document.getElementById("startHumanVoiceBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const recordBtn = document.getElementById("recordBtn");
+    const stopRecordBtn = document.getElementById("stopRecordBtn");
+    const assistantAudioEl = document.getElementById("assistantAudio");
+    const elevenVoiceEl = document.getElementById("elevenVoice");
+    const manualReplyEl = document.getElementById("manualReply");
+    const sendManualReplyBtn = document.getElementById("sendManualReplyBtn");
+
+    let state = null;
+    let lastAssistantReply = "";
+    let mediaRecorder = null;
+    let recorderStream = null;
+    let recordedChunks = [];
+    let recordingStartedAt = 0;
+
+    const DEMO_CONTEXT = {
+      order_id: "demo-order-001",
+      language: "uk",
+      customer: {
+        name: "Олена",
+        city: null
+      },
+      product: {
+        name: "Фен для волосся AirStyle Basic",
+        description: "",
+        price_uah: 1999,
+        improved_model_name: "AirStyle Pro",
+        improved_model_description: "має потужніший мотор, кращий захист від перегріву і дає стабільніший результат укладки",
+        improved_model_price_uah: 2499
+      },
+      objection_examples: [
+        "Дорого",
+        "Я подумаю",
+        "А в чому різниця?",
+        "Мені й цього достатньо"
+      ]
+    };
+
+    function appendMessage(role, text) {
+      const div = document.createElement("div");
+      div.className = `message ${role}`;
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      if (role === "assistant") {
+        lastAssistantReply = text;
+      }
+    }
+
+    function setHumanVoiceStatus(text) {
+      humanVoiceStatusEl.textContent = text;
+    }
+
+    function getSelectedVoiceId() {
+      return elevenVoiceEl.value || null;
+    }
+
+    function buildPayload() {
+      return {
+        order_id: DEMO_CONTEXT.order_id,
+        language: DEMO_CONTEXT.language,
+        customer: { ...DEMO_CONTEXT.customer },
+        product: { ...DEMO_CONTEXT.product },
+        objection_examples: [...DEMO_CONTEXT.objection_examples]
+      };
+    }
+
+    function clearAudioPlayer() {
+      assistantAudioEl.pause();
+      assistantAudioEl.removeAttribute("src");
+      assistantAudioEl.load();
+    }
+
+    async function loadVoices() {
+      setHumanVoiceStatus("Завантажую голоси...");
+      const response = await fetch("/api/voices");
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || `HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      elevenVoiceEl.innerHTML = "";
+
+      (data.voices || []).forEach((voice) => {
+        const option = document.createElement("option");
+        const langs = (voice.verified_languages || []).slice(0, 4).join(", ");
+        option.value = voice.voice_id;
+        option.textContent = `${voice.name}${voice.category ? ` [${voice.category}]` : ""}${langs ? ` - ${langs}` : ""}`;
+        if (voice.voice_id === data.default_voice_id) {
+          option.selected = true;
+        }
+        elevenVoiceEl.appendChild(option);
+      });
+
+      voicesInfoEl.textContent = `Доступно голосів: ${(data.voices || []).length}. Можна послідовно прослухати кожен варіант.`;
+      setHumanVoiceStatus("Голоси завантажено. Можна починати тест.");
+    }
+
+    async function speakAssistant(text) {
+      if (!text) {
+        return;
+      }
+
+      const response = await fetch("/api/audio/speak", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text,
+          voice_id: getSelectedVoiceId(),
+          language: DEMO_CONTEXT.language
+        })
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || `HTTP ${response.status}`);
+      }
+
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      assistantAudioEl.src = audioUrl;
+      await assistantAudioEl.play();
+    }
+
+    async function startConversation({ speak = false } = {}) {
+      messagesEl.innerHTML = "";
+      lastAssistantReply = "";
+      clearAudioPlayer();
+
+      const payload = buildPayload();
+      const response = await fetch("/api/conversation/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || `HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      state = data.state;
+      appendMessage("assistant", data.reply);
+      if (speak) {
+        await speakAssistant(data.reply);
+      }
+    }
+
+    async function replyWithScenario(userText, { speak = false } = {}) {
+      const payload = buildPayload();
+      const response = await fetch("/api/conversation/reply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          state,
+          customer: payload.customer,
+          product: payload.product,
+          user_message: userText,
+          objection_examples: payload.objection_examples
+        })
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || `HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      state = data.state;
+      appendMessage("assistant", data.reply);
+      if (speak) {
+        await speakAssistant(data.reply);
+      }
+    }
+
+    async function sendManualReply({ speak = true } = {}) {
+      const userText = manualReplyEl.value.trim();
+      if (!userText) {
+        setHumanVoiceStatus("Введіть текст репліки клієнта перед відправкою.");
+        manualReplyEl.focus();
+        return;
+      }
+      if (!state) {
+        await startHumanVoiceFlow();
+      }
+      appendMessage("user", userText);
+      manualReplyEl.value = "";
+      setHumanVoiceStatus("Формую відповідь менеджера...");
+      await replyWithScenario(userText, { speak });
+      setHumanVoiceStatus("Текстову репліку оброблено. Можна продовжувати тест.");
+    }
+
+    async function startHumanVoiceFlow() {
+      if (!elevenVoiceEl.options.length) {
+        await loadVoices();
+      }
+      setHumanVoiceStatus("Запускаю демо...");
+      await startConversation({ speak: true });
+      setHumanVoiceStatus("Готово. Тепер можна сказати відповідь клієнта в мікрофон.");
+    }
+
+    function preferredMimeType() {
+      if (typeof MediaRecorder === "undefined") {
+        return "";
+      }
+      const options = [
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/mp4",
+        "audio/ogg;codecs=opus",
+        ""
+      ];
+      return options.find(type => !type || MediaRecorder.isTypeSupported(type)) || "";
+    }
+
+    function fileNameForMimeType(mimeType) {
+      const value = (mimeType || "").toLowerCase();
+      if (value.includes("mp4")) return "voice-input.mp4";
+      if (value.includes("ogg")) return "voice-input.ogg";
+      if (value.includes("mpeg")) return "voice-input.mp3";
+      if (value.includes("wav")) return "voice-input.wav";
+      return "voice-input.webm";
+    }
+
+    async function parseError(response) {
+      const text = await response.text();
+      try {
+        const json = JSON.parse(text);
+        return json.detail || text || `HTTP ${response.status}`;
+      } catch {
+        return text || `HTTP ${response.status}`;
+      }
+    }
+
+    async function startRecording() {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        return;
+      }
+      if (!state) {
+        await startHumanVoiceFlow();
+      }
+      if (typeof MediaRecorder === "undefined") {
+        throw new Error("Браузер не підтримує запис голосу. Спробуйте Chrome або Safari.");
+      }
+
+      recorderStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recordedChunks = [];
+      const mimeType = preferredMimeType();
+      mediaRecorder = mimeType ? new MediaRecorder(recorderStream, { mimeType }) : new MediaRecorder(recorderStream);
+      recordingStartedAt = Date.now();
+
+      mediaRecorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) {
+          recordedChunks.push(event.data);
+        }
+      };
+
+      mediaRecorder.onstop = async () => {
+        try {
+          const durationMs = Date.now() - recordingStartedAt;
+          if (durationMs < 1200) {
+            throw new Error("Запис занадто короткий. Скажіть фразу 1-2 секунди і спробуйте ще раз.");
+          }
+          setHumanVoiceStatus("Розпізнаю вашу репліку...");
+          const audioMimeType = mediaRecorder.mimeType || "audio/webm";
+          const audioBlob = new Blob(recordedChunks, { type: audioMimeType });
+          if (audioBlob.size < 1024) {
+            throw new Error("Не вдалося отримати нормальний аудіозапис. Спробуйте сказати голосніше.");
+          }
+          const formData = new FormData();
+          formData.append("audio_file", audioBlob, fileNameForMimeType(audioMimeType));
+          formData.append("language", DEMO_CONTEXT.language);
+
+          const transcriptResponse = await fetch("/api/audio/transcribe", {
+            method: "POST",
+            body: formData
+          });
+
+          if (!transcriptResponse.ok) {
+            throw new Error(await parseError(transcriptResponse));
+          }
+
+          const transcriptData = await transcriptResponse.json();
+          if (transcriptData.raw_transcript && transcriptData.raw_transcript !== transcriptData.transcript) {
+            setHumanVoiceStatus(`Розпізнано і очищено: ${transcriptData.transcript}`);
+          }
+          appendMessage("user", transcriptData.transcript);
+          setHumanVoiceStatus("Формую відповідь менеджера...");
+          await replyWithScenario(transcriptData.transcript, { speak: true });
+          setHumanVoiceStatus("Відповідь озвучена. Можна продовжувати тест.");
+        } catch (error) {
+          setHumanVoiceStatus(`Помилка голосового тесту: ${error.message}`);
+        } finally {
+          if (recorderStream) {
+            recorderStream.getTracks().forEach(track => track.stop());
+            recorderStream = null;
+          }
+          mediaRecorder = null;
+          recordedChunks = [];
+          recordingStartedAt = 0;
+        }
+      };
+
+      mediaRecorder.start(250);
+      setHumanVoiceStatus("Йде запис. Скажіть відповідь клієнта і натисніть `Зупинити`.");
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+      }
+    }
+
+    startHumanVoiceBtn.addEventListener("click", async () => {
+      try {
+        await startHumanVoiceFlow();
+      } catch (error) {
+        setHumanVoiceStatus(`Не вдалося запустити тест: ${error.message}`);
+      }
+    });
+
+    restartBtn.addEventListener("click", async () => {
+      try {
+        state = null;
+        await startHumanVoiceFlow();
+      } catch (error) {
+        setHumanVoiceStatus(`Не вдалося перезапустити тест: ${error.message}`);
+      }
+    });
+
+    recordBtn.addEventListener("click", async () => {
+      try {
+        await startRecording();
+      } catch (error) {
+        setHumanVoiceStatus(`Не вдалося почати запис: ${error.message}`);
+      }
+    });
+
+    stopRecordBtn.addEventListener("click", stopRecording);
+
+    sendManualReplyBtn.addEventListener("click", async () => {
+      try {
+        await sendManualReply({ speak: true });
+      } catch (error) {
+        setHumanVoiceStatus(`Не вдалося відправити текстову репліку: ${error.message}`);
+      }
+    });
+
+    manualReplyEl.addEventListener("keydown", async (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault();
+        try {
+          await sendManualReply({ speak: true });
+        } catch (error) {
+          setHumanVoiceStatus(`Не вдалося відправити текстову репліку: ${error.message}`);
+        }
+      }
+    });
+
+    speakLastBtn.addEventListener("click", async () => {
+      try {
+        if (!lastAssistantReply) {
+          setHumanVoiceStatus("Ще немає відповіді для повторного прослуховування.");
+          return;
+        }
+        await speakAssistant(lastAssistantReply);
+      } catch (error) {
+        setHumanVoiceStatus(`Не вдалося повторити відповідь: ${error.message}`);
+      }
+    });
+
+    elevenVoiceEl.addEventListener("change", () => {
+      const selectedText = elevenVoiceEl.options[elevenVoiceEl.selectedIndex]?.textContent || "голос";
+      setHumanVoiceStatus(`Обрано: ${selectedText}. Натисніть \`Почати тест\`, щоб послухати цей варіант.`);
+    });
+
+    loadVoices().catch((error) => {
+      setHumanVoiceStatus(`Голоси не завантажені: ${error.message}`);
+    });
+  </script>
+</body>
+</html>

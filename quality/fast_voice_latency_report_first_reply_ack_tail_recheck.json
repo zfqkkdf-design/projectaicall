@@ -1,0 +1,268 @@
+{
+  "generated_at": 1779958503.651409,
+  "base_url": "http://127.0.0.1:8013",
+  "health": {
+    "status": "ok",
+    "demo_mode": true,
+    "openai_configured": true,
+    "llm_provider": "openai",
+    "llm_configured": true
+  },
+  "fast_voice_rollout": {
+    "scope": "baresip-media-bridge sip_live path only",
+    "excluded_cases": [
+      "historical elevenlabs AB path"
+    ],
+    "worker_patch": "ack_tail_rescue",
+    "controlled_live_runs": 1,
+    "controlled_live_run_seconds": 20.0
+  },
+  "controlled_live_fresh": {
+    "case_count": 1,
+    "successful_case_count": 1,
+    "metrics": {
+      "audio_seen_to_transcript_seconds": {
+        "p50": 1.5467724800109863,
+        "p90": 1.5467724800109863,
+        "values": [
+          1.5467724800109863
+        ]
+      },
+      "transcript_to_session_reply_done_seconds": {
+        "p50": 0.025586843490600586,
+        "p90": 0.025586843490600586,
+        "values": [
+          0.025586843490600586
+        ]
+      },
+      "session_reply_done_to_audible_start_seconds": {
+        "p50": 1.4669890403747559,
+        "p90": 1.4669890403747559,
+        "values": [
+          1.4669890403747559
+        ]
+      },
+      "end_to_end_seconds": {
+        "p50": 3.0393483638763428,
+        "p90": 3.0393483638763428,
+        "values": [
+          3.0393483638763428
+        ]
+      }
+    },
+    "best_case": {
+      "case_id": "controlled_live_1",
+      "case_kind": "controlled_live",
+      "session_dir": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f",
+      "expected_action": "confirm_order",
+      "actual_action": "confirm_order",
+      "action_ok": true,
+      "turn_index": 1,
+      "transcript": "Так.",
+      "assistant_reply": "Добре, тоді одразу коротко уточню доставку: Нова пошта чи Укрпошта?",
+      "audio_seen_to_transcript_seconds": 1.5467724800109863,
+      "transcript_to_session_reply_done_seconds": 0.025586843490600586,
+      "session_reply_done_to_audible_start_seconds": 1.4669890403747559,
+      "end_to_end_seconds": 3.0393483638763428,
+      "turn_payload": {
+        "turn_index": 1,
+        "last_event_type": "call_closed",
+        "last_event_at": 1779958355.4666114,
+        "audio_seen_at": 1779958340.318161,
+        "audio_dump": "rtp-0002-decode.wav",
+        "token": "rtp-0002-decode.wav",
+        "latency_split": {
+          "audio_seen_at": 1779958340.318161,
+          "first_partial_at": 1779958341.8615758,
+          "audio_seen_at__to__first_partial_at": 1.543414831161499,
+          "final_transcript_at": 1779958341.8649335,
+          "first_partial_at__to__final_transcript_at": 0.0033576488494873047,
+          "committed_at": 1779958341.8661568,
+          "final_transcript_at__to__committed_at": 0.0012233257293701172,
+          "session_reply_done_at": 1779958341.8905203,
+          "committed_at__to__session_reply_done_at": 0.02436351776123047,
+          "tts_ready_at": 1779958343.2061095,
+          "session_reply_done_at__to__tts_ready_at": 1.315589189529419,
+          "wav_ready_at": 1779958343.3181667,
+          "tts_ready_at__to__wav_ready_at": 0.11205720901489258,
+          "spool_updated_at": 1779958343.3204374,
+          "wav_ready_at__to__spool_updated_at": 0.0022706985473632812,
+          "ausrc_switch_confirmed_at": 1779958343.3575094,
+          "spool_updated_at__to__ausrc_switch_confirmed_at": 0.037071943283081055,
+          "end_to_end_seconds": 3.0393483638763428
+        },
+        "first_partial_at": 1779958341.8615758,
+        "transcript": "Так.",
+        "stage_hint": "order_confirmation",
+        "final_transcript_at": 1779958341.8649335,
+        "committed_at": 1779958341.8661568,
+        "segment_policy_accepted_at": 1779958341.8661568,
+        "session_reply_done_at": 1779958341.8905203,
+        "assistant_reply_ready_at": 1779958341.8905203,
+        "tts_ready_at": 1779958343.2061095,
+        "assistant_mp3_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f/media/assistant-turn-01.mp3",
+        "wav_ready_at": 1779958343.3181667,
+        "assistant_wav_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f/media/assistant-turn-01.wav",
+        "spool_updated_at": 1779958343.3204374,
+        "latest_assistant_wav_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f/media/playback-spool/latest-assistant.wav",
+        "ausrc_switch_requested_at": 1779958343.3513918,
+        "followup_command": "ausrc",
+        "followup_params": "aufile,/tmp/binotel-sip-obs-live-controlled-rollout-controlled-live-1-d6723f-tx.wav",
+        "ausrc_switch_confirmed_at": 1779958343.3575094,
+        "assistant_audible_start_est_at": 1779958343.3575094,
+        "call_closed_at": 1779958355.4666114,
+        "call_id": "8dd6a96cd588cd19",
+        "source": "ctrl_event"
+      },
+      "dump_names": [
+        "rtp-0001-decode.wav",
+        "rtp-0002-decode.wav"
+      ]
+    },
+    "worst_case": {
+      "case_id": "controlled_live_1",
+      "case_kind": "controlled_live",
+      "session_dir": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f",
+      "expected_action": "confirm_order",
+      "actual_action": "confirm_order",
+      "action_ok": true,
+      "turn_index": 1,
+      "transcript": "Так.",
+      "assistant_reply": "Добре, тоді одразу коротко уточню доставку: Нова пошта чи Укрпошта?",
+      "audio_seen_to_transcript_seconds": 1.5467724800109863,
+      "transcript_to_session_reply_done_seconds": 0.025586843490600586,
+      "session_reply_done_to_audible_start_seconds": 1.4669890403747559,
+      "end_to_end_seconds": 3.0393483638763428,
+      "turn_payload": {
+        "turn_index": 1,
+        "last_event_type": "call_closed",
+        "last_event_at": 1779958355.4666114,
+        "audio_seen_at": 1779958340.318161,
+        "audio_dump": "rtp-0002-decode.wav",
+        "token": "rtp-0002-decode.wav",
+        "latency_split": {
+          "audio_seen_at": 1779958340.318161,
+          "first_partial_at": 1779958341.8615758,
+          "audio_seen_at__to__first_partial_at": 1.543414831161499,
+          "final_transcript_at": 1779958341.8649335,
+          "first_partial_at__to__final_transcript_at": 0.0033576488494873047,
+          "committed_at": 1779958341.8661568,
+          "final_transcript_at__to__committed_at": 0.0012233257293701172,
+          "session_reply_done_at": 1779958341.8905203,
+          "committed_at__to__session_reply_done_at": 0.02436351776123047,
+          "tts_ready_at": 1779958343.2061095,
+          "session_reply_done_at__to__tts_ready_at": 1.315589189529419,
+          "wav_ready_at": 1779958343.3181667,
+          "tts_ready_at__to__wav_ready_at": 0.11205720901489258,
+          "spool_updated_at": 1779958343.3204374,
+          "wav_ready_at__to__spool_updated_at": 0.0022706985473632812,
+          "ausrc_switch_confirmed_at": 1779958343.3575094,
+          "spool_updated_at__to__ausrc_switch_confirmed_at": 0.037071943283081055,
+          "end_to_end_seconds": 3.0393483638763428
+        },
+        "first_partial_at": 1779958341.8615758,
+        "transcript": "Так.",
+        "stage_hint": "order_confirmation",
+        "final_transcript_at": 1779958341.8649335,
+        "committed_at": 1779958341.8661568,
+        "segment_policy_accepted_at": 1779958341.8661568,
+        "session_reply_done_at": 1779958341.8905203,
+        "assistant_reply_ready_at": 1779958341.8905203,
+        "tts_ready_at": 1779958343.2061095,
+        "assistant_mp3_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f/media/assistant-turn-01.mp3",
+        "wav_ready_at": 1779958343.3181667,
+        "assistant_wav_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f/media/assistant-turn-01.wav",
+        "spool_updated_at": 1779958343.3204374,
+        "latest_assistant_wav_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f/media/playback-spool/latest-assistant.wav",
+        "ausrc_switch_requested_at": 1779958343.3513918,
+        "followup_command": "ausrc",
+        "followup_params": "aufile,/tmp/binotel-sip-obs-live-controlled-rollout-controlled-live-1-d6723f-tx.wav",
+        "ausrc_switch_confirmed_at": 1779958343.3575094,
+        "assistant_audible_start_est_at": 1779958343.3575094,
+        "call_closed_at": 1779958355.4666114,
+        "call_id": "8dd6a96cd588cd19",
+        "source": "ctrl_event"
+      },
+      "dump_names": [
+        "rtp-0001-decode.wav",
+        "rtp-0002-decode.wav"
+      ]
+    },
+    "cases": [
+      {
+        "case_id": "controlled_live_1",
+        "case_kind": "controlled_live",
+        "session_dir": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f",
+        "expected_action": "confirm_order",
+        "actual_action": "confirm_order",
+        "action_ok": true,
+        "turn_index": 1,
+        "transcript": "Так.",
+        "assistant_reply": "Добре, тоді одразу коротко уточню доставку: Нова пошта чи Укрпошта?",
+        "audio_seen_to_transcript_seconds": 1.5467724800109863,
+        "transcript_to_session_reply_done_seconds": 0.025586843490600586,
+        "session_reply_done_to_audible_start_seconds": 1.4669890403747559,
+        "end_to_end_seconds": 3.0393483638763428,
+        "turn_payload": {
+          "turn_index": 1,
+          "last_event_type": "call_closed",
+          "last_event_at": 1779958355.4666114,
+          "audio_seen_at": 1779958340.318161,
+          "audio_dump": "rtp-0002-decode.wav",
+          "token": "rtp-0002-decode.wav",
+          "latency_split": {
+            "audio_seen_at": 1779958340.318161,
+            "first_partial_at": 1779958341.8615758,
+            "audio_seen_at__to__first_partial_at": 1.543414831161499,
+            "final_transcript_at": 1779958341.8649335,
+            "first_partial_at__to__final_transcript_at": 0.0033576488494873047,
+            "committed_at": 1779958341.8661568,
+            "final_transcript_at__to__committed_at": 0.0012233257293701172,
+            "session_reply_done_at": 1779958341.8905203,
+            "committed_at__to__session_reply_done_at": 0.02436351776123047,
+            "tts_ready_at": 1779958343.2061095,
+            "session_reply_done_at__to__tts_ready_at": 1.315589189529419,
+            "wav_ready_at": 1779958343.3181667,
+            "tts_ready_at__to__wav_ready_at": 0.11205720901489258,
+            "spool_updated_at": 1779958343.3204374,
+            "wav_ready_at__to__spool_updated_at": 0.0022706985473632812,
+            "ausrc_switch_confirmed_at": 1779958343.3575094,
+            "spool_updated_at__to__ausrc_switch_confirmed_at": 0.037071943283081055,
+            "end_to_end_seconds": 3.0393483638763428
+          },
+          "first_partial_at": 1779958341.8615758,
+          "transcript": "Так.",
+          "stage_hint": "order_confirmation",
+          "final_transcript_at": 1779958341.8649335,
+          "committed_at": 1779958341.8661568,
+          "segment_policy_accepted_at": 1779958341.8661568,
+          "session_reply_done_at": 1779958341.8905203,
+          "assistant_reply_ready_at": 1779958341.8905203,
+          "tts_ready_at": 1779958343.2061095,
+          "assistant_mp3_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f/media/assistant-turn-01.mp3",
+          "wav_ready_at": 1779958343.3181667,
+          "assistant_wav_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f/media/assistant-turn-01.wav",
+          "spool_updated_at": 1779958343.3204374,
+          "latest_assistant_wav_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-first-reply-ack-tail-recheck/sip-obs-live-controlled-rollout-controlled-live-1-d6723f/media/playback-spool/latest-assistant.wav",
+          "ausrc_switch_requested_at": 1779958343.3513918,
+          "followup_command": "ausrc",
+          "followup_params": "aufile,/tmp/binotel-sip-obs-live-controlled-rollout-controlled-live-1-d6723f-tx.wav",
+          "ausrc_switch_confirmed_at": 1779958343.3575094,
+          "assistant_audible_start_est_at": 1779958343.3575094,
+          "call_closed_at": 1779958355.4666114,
+          "call_id": "8dd6a96cd588cd19",
+          "source": "ctrl_event"
+        },
+        "dump_names": [
+          "rtp-0001-decode.wav",
+          "rtp-0002-decode.wav"
+        ]
+      }
+    ],
+    "acceptance": {
+      "normal_short_turn_le_5s": true,
+      "best_case_closer_to_2s": false,
+      "no_false_actions": true
+    }
+  }
+}

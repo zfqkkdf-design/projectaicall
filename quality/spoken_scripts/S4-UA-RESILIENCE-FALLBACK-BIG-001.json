@@ -1,0 +1,12 @@
+{
+  "id": "S4-UA-RESILIENCE-FALLBACK-BIG-001",
+  "language": "uk",
+  "runtime_profile": "s4",
+  "requirements": {
+    "at_least_one_fallback_turn_expected": true
+  },
+  "fallback_turn_step": 10,
+  "fallback_backup_turn_step": 11,
+  "turns": []
+}
+

@@ -1,0 +1,8 @@
+{"id":"confirmation-amb-001","category":"ack_surface_with_short_yes","language":"uk","primary_transcript":"Так, я вас слухаю.","head_transcripts":["Так."],"expected_transcript":"Так."}
+{"id":"confirmation-amb-002","category":"ack_surface_with_yes_prefix","language":"uk","primary_transcript":"Так, я вас слухаю.","head_transcripts":["Так, я"],"expected_transcript":"Так."}
+{"id":"confirmation-amb-003","category":"doubtful_surface_with_short_yes","language":"ru","primary_transcript":"Как я вас слушаю?","head_transcripts":["Да."],"expected_transcript":"Да."}
+{"id":"confirmation-amb-004","category":"greeting_ack_without_yes","language":"ru","primary_transcript":"Здравствуйте, я вас слушаю.","head_transcripts":["Здравствуйте"],"expected_transcript":""}
+{"id":"confirmation-amb-005","category":"greeting_ack_with_short_yes","language":"uk","primary_transcript":"Здравствуйте, я вас слушаю.","head_transcripts":["Так."],"expected_transcript":"Так."}
+{"id":"confirmation-amb-006","category":"ack_surface_without_yes","language":"uk","primary_transcript":"Так, я вас слухаю.","head_transcripts":["Окей"],"expected_transcript":""}
+{"id":"confirmation-amb-007","category":"clean_yes_not_rewritten","language":"uk","primary_transcript":"Так.","head_transcripts":["Так."],"expected_transcript":""}
+{"id":"confirmation-amb-008","category":"doubtful_without_yes","language":"ru","primary_transcript":"Как я вас слушаю?","head_transcripts":["Как я вас"],"expected_transcript":""}

@@ -1,0 +1,266 @@
+{
+  "checked_at": 1779901896.6607246,
+  "base_url": "http://127.0.0.1:8002",
+  "runtime_report": {
+    "checked_at": 1779901895.712059,
+    "base_url": "http://127.0.0.1:8002",
+    "port": 8002,
+    "project_root": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project",
+    "env_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.env",
+    "pid": null,
+    "launch_command": [],
+    "stopped_pids": [],
+    "expected_provider": "openai",
+    "expected_anthropic_model": null,
+    "expected_anthropic_api_key_configured": false,
+    "health": {
+      "status": "ok",
+      "demo_mode": true,
+      "openai_configured": true,
+      "llm_provider": "openai",
+      "llm_configured": true
+    },
+    "parity_ok": false
+  },
+  "control_seed": "20260527T171135",
+  "order_id": "control-order-20260527T171135-b6d029",
+  "general_call_id": "control-gc-20260527T171135-dc0bc5",
+  "session_id": "sip-control-gc-20260527T171135-dc0bc5",
+  "conversation_start": {
+    "reply": "Доброго дня, це інтернет-магазин. Підкажіть, будь ласка, можете зараз коротко підтвердити замовлення на Фен AirStyle Basic?",
+    "state": {
+      "order_id": "control-order-20260527T171135-b6d029",
+      "language": "uk",
+      "language_mode": "uk",
+      "last_explicit_language": "uk",
+      "stage": "order_confirmation",
+      "transcript": [
+        "assistant: Доброго дня, це інтернет-магазин. Підкажіть, будь ласка, можете зараз коротко підтвердити замовлення на Фен AirStyle Basic?"
+      ],
+      "order_cancelled": false,
+      "order_confirmed": false,
+      "delivery_confirmed": false,
+      "delivery_confirmation_pending": false,
+      "delivery_city": null,
+      "delivery_method": null,
+      "delivery_branch": null,
+      "delivery_point_type": null,
+      "delivery_address": null,
+      "payment_method": null,
+      "delivery_details_uncertain": false,
+      "upsell_offered": false,
+      "upsell_accepted": false,
+      "upsell_declined": false,
+      "selected_variant": "basic",
+      "last_objection_type": null
+    }
+  },
+  "bootstrap": {
+    "provider": "binotel-sip-bridge",
+    "session_id": "sip-control-gc-20260527T171135-dc0bc5",
+    "order_id": "control-order-20260527T171135-b6d029",
+    "general_call_id": "control-gc-20260527T171135-dc0bc5",
+    "phone": "+380931660713",
+    "formatted_phone": "0931660713",
+    "internal_number": "1000",
+    "line_number": "1000",
+    "customer_name": "Ірина",
+    "language": "uk",
+    "customer": {
+      "name": "Ірина",
+      "phone": "+380931660713",
+      "city": null,
+      "delivery_method": null,
+      "delivery_branch": null,
+      "delivery_address": null,
+      "payment_method": null
+    },
+    "product": {
+      "name": "Фен AirStyle Basic",
+      "description": "Базова модель",
+      "price_uah": 1999.0,
+      "improved_model_name": "AirStyle Pro",
+      "improved_model_description": "має потужніший мотор і кращу укладку",
+      "improved_model_price_uah": 2499.0
+    },
+    "objection_examples": [
+      "Дорого",
+      "Мені треба подумати"
+    ],
+    "conversation_start": {
+      "reply": "Доброго дня, це інтернет-магазин. Підкажіть, будь ласка, можете зараз коротко підтвердити замовлення на Фен AirStyle Basic?",
+      "state": {
+        "order_id": "control-order-20260527T171135-b6d029",
+        "language": "uk",
+        "language_mode": "uk",
+        "last_explicit_language": "uk",
+        "stage": "order_confirmation",
+        "transcript": [
+          "assistant: Доброго дня, це інтернет-магазин. Підкажіть, будь ласка, можете зараз коротко підтвердити замовлення на Фен AirStyle Basic?"
+        ],
+        "order_cancelled": false,
+        "order_confirmed": false,
+        "delivery_confirmed": false,
+        "delivery_confirmation_pending": false,
+        "delivery_city": null,
+        "delivery_method": null,
+        "delivery_branch": null,
+        "delivery_point_type": null,
+        "delivery_address": null,
+        "payment_method": null,
+        "delivery_details_uncertain": false,
+        "upsell_offered": false,
+        "upsell_accepted": false,
+        "upsell_declined": false,
+        "selected_variant": "basic",
+        "last_objection_type": null
+      }
+    },
+    "speech_config": {
+      "tts_provider": "elevenlabs",
+      "tts_default_voice_id": "yMBZR4SLoc24wOJLWAB2",
+      "tts_voice_profile": "stable",
+      "stt_provider": "elevenlabs_realtime",
+      "stt_first_turn_provider": "",
+      "stt_model": "scribe_v2_realtime"
+    },
+    "api_urls": {
+      "bootstrap_url": "https://185.203.116.12.nip.io/api/binotel/sip-bridge/bootstrap",
+      "session_reply_url": "https://185.203.116.12.nip.io/api/binotel/sip-bridge/session-reply",
+      "event_url": "https://185.203.116.12.nip.io/api/binotel/sip-bridge/events",
+      "reply_url": "https://185.203.116.12.nip.io/api/conversation/reply",
+      "speak_url": "https://185.203.116.12.nip.io/api/audio/speak",
+      "transcribe_url": "https://185.203.116.12.nip.io/api/audio/transcribe"
+    },
+    "metadata": {
+      "control_run": "true",
+      "runtime_channel": "sip_live",
+      "stt_provider": "elevenlabs_realtime",
+      "fast_voice_policy": "true",
+      "order_id": "control-order-20260527T171135-b6d029",
+      "general_call_id": "control-gc-20260527T171135-dc0bc5",
+      "line_number": "1000"
+    }
+  },
+  "turns": [
+    {
+      "user_message": "Так, актуально",
+      "expected_action": "confirm_order",
+      "actual_action": "confirm_order",
+      "reply": "Чудово. Далі коротко по доставці: вам зручніше Нова пошта чи Укрпошта?",
+      "ok": true
+    },
+    {
+      "user_message": "Нова пошта, Львів, поштомат 245",
+      "expected_action": "review_delivery_details",
+      "actual_action": "ask_delivery",
+      "reply": "Правильно зрозуміла поки так: Нова пошта (Львів). Підкажіть, будь ласка, номер поштомата. Якщо ні, підкажіть, будь ласка, місто та номер поштомата окремо",
+      "ok": false
+    },
+    {
+      "user_message": "Так, все вірно",
+      "expected_action": "confirm_delivery:nova_poshta",
+      "actual_action": "ask_delivery",
+      "reply": "Правильно зрозуміла поки так: Нова пошта (Львів). Підкажіть, будь ласка, номер поштомата. Якщо ні, підкажіть, будь ласка, місто та номер поштомата окремо",
+      "ok": false
+    },
+    {
+      "user_message": "Що ще є по цій моделі?",
+      "expected_action": "explain_upsell",
+      "actual_action": "ask_delivery",
+      "reply": "Фен AirStyle Basic — це базова модель для щоденного користування вдома, вона добре підходить для звичайного сушіння й акуратної укладки. Правильно зрозуміла поки так: Нова пошта (Львів). Підкажіть, будь ласка, номер поштомата. Якщо ні, підкажіть, будь ласка, місто та номер поштомата окремо",
+      "ok": false
+    },
+    {
+      "user_message": "Ні, дякую, залишаємо базову",
+      "expected_action": "close_without_upsell",
+      "actual_action": "ask_delivery",
+      "reply": "Правильно зрозуміла поки так: Нова пошта (Львів). Підкажіть, будь ласка, номер поштомата. Якщо ні, підкажіть, будь ласка, місто та номер поштомата окремо",
+      "ok": false
+    }
+  ],
+  "bridge_artifacts": {
+    "session_id": "sip-control-gc-20260527T171135-dc0bc5",
+    "order_id": "control-order-20260527T171135-b6d029",
+    "bridge_session_file": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/data/binotel_sip_bridge_sessions/sip-control-gc-20260527T171135-dc0bc5.json",
+    "bridge_session_exists": true,
+    "conversation_log_file": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/data/conversation_logs/control-order-20260527T171135-b6d029.jsonl",
+    "conversation_log_exists": true,
+    "ok": true,
+    "bridge_session": {
+      "session_id": "sip-control-gc-20260527T171135-dc0bc5",
+      "order_id": "control-order-20260527T171135-b6d029",
+      "general_call_id": "control-gc-20260527T171135-dc0bc5",
+      "campaign_id": null,
+      "customer_name": "Ірина",
+      "metadata": {
+        "control_run": "true",
+        "runtime_channel": "sip_live",
+        "stt_provider": "elevenlabs_realtime",
+        "fast_voice_policy": "true"
+      },
+      "start_request": {
+        "order_id": "control-order-20260527T171135-b6d029",
+        "language": "uk",
+        "customer": {
+          "name": "Ірина",
+          "phone": "+380931660713",
+          "city": null,
+          "delivery_method": null,
+          "delivery_branch": null,
+          "delivery_address": null,
+          "payment_method": null
+        },
+        "product": {
+          "name": "Фен AirStyle Basic",
+          "description": "Базова модель",
+          "price_uah": 1999.0,
+          "improved_model_name": "AirStyle Pro",
+          "improved_model_description": "має потужніший мотор і кращу укладку",
+          "improved_model_price_uah": 2499.0
+        },
+        "objection_examples": [
+          "Дорого",
+          "Мені треба подумати"
+        ]
+      },
+      "conversation_state": {
+        "order_id": "control-order-20260527T171135-b6d029",
+        "language": "uk",
+        "language_mode": "uk",
+        "last_explicit_language": "uk",
+        "stage": "delivery",
+        "transcript": [
+          "assistant: Доброго дня, це інтернет-магазин. Підкажіть, будь ласка, можете зараз коротко підтвердити замовлення на Фен AirStyle Basic?",
+          "user: Так, актуально",
+          "assistant: Чудово. Далі коротко по доставці: вам зручніше Нова пошта чи Укрпошта?",
+          "user: Нова пошта, Львів, поштомат 245",
+          "assistant: Правильно зрозуміла поки так: Нова пошта (Львів). Підкажіть, будь ласка, номер поштомата. Якщо ні, підкажіть, будь ласка, місто та номер поштомата окремо",
+          "user: Так, все вірно",
+          "assistant: Правильно зрозуміла поки так: Нова пошта (Львів). Підкажіть, будь ласка, номер поштомата. Якщо ні, підкажіть, будь ласка, місто та номер поштомата окремо",
+          "user: Що ще є по цій моделі?",
+          "assistant: Фен AirStyle Basic — це базова модель для щоденного користування вдома, вона добре підходить для звичайного сушіння й акуратної укладки. Правильно зрозуміла поки так: Нова пошта (Львів). Підкажіть, будь ласка, номер поштомата. Якщо ні, підкажіть, будь ласка, місто та номер поштомата окремо",
+          "user: Ні, дякую, залишаємо базову",
+          "assistant: Правильно зрозуміла поки так: Нова пошта (Львів). Підкажіть, будь ласка, номер поштомата. Якщо ні, підкажіть, будь ласка, місто та номер поштомата окремо"
+        ],
+        "order_cancelled": false,
+        "order_confirmed": true,
+        "delivery_confirmed": false,
+        "delivery_confirmation_pending": false,
+        "delivery_city": "Львів",
+        "delivery_method": "nova_poshta",
+        "delivery_branch": null,
+        "delivery_point_type": "pickup_machine",
+        "delivery_address": null,
+        "payment_method": null,
+        "delivery_details_uncertain": true,
+        "upsell_offered": false,
+        "upsell_accepted": false,
+        "upsell_declined": false,
+        "selected_variant": "basic",
+        "last_objection_type": null
+      }
+    }
+  },
+  "ok": false
+}

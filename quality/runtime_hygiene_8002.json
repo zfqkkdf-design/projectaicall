@@ -1,0 +1,34 @@
+{
+  "checked_at": 1779979524.5834367,
+  "base_url": "http://127.0.0.1:8002",
+  "port": 8002,
+  "project_root": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project",
+  "env_path": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.env",
+  "pid": 1132597,
+  "launch_command": [
+    "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.venv/bin/python",
+    "-m",
+    "uvicorn",
+    "app.main:app",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8002"
+  ],
+  "stopped_pids": [
+    1115469
+  ],
+  "expected_provider": "openai",
+  "expected_anthropic_model": null,
+  "expected_anthropic_api_key_configured": false,
+  "health": {
+    "status": "ok",
+    "demo_mode": true,
+    "openai_configured": true,
+    "llm_provider": "openai",
+    "llm_configured": true
+  },
+  "parity_ok": false,
+  "fresh_runtime": true,
+  "started_at": 1779979524.5834496
+}

@@ -1,0 +1,26 @@
+{
+  "delivery_prompt_after": {
+    "voice_id": "yMBZR4SLoc24wOJLWAB2",
+    "profile": "delivery-clear",
+    "latency_ms": 1293.6,
+    "text": "Добре. Куди вам зручніше відправити: Новою поштою чи Укрпоштою?",
+    "bytes": 74022,
+    "duration_s": 4.6
+  },
+  "upsell_prompt_after": {
+    "voice_id": "yMBZR4SLoc24wOJLWAB2",
+    "profile": "sales-soft",
+    "latency_ms": 2220.4,
+    "text": "Все, по доставці записала Новою поштою до Львова, поштомат 245. Є ще AirStyle Pro: має потужніший мотор і краще тримає укладку, доплата лише 500 гривень. Цікаво коротко?",
+    "bytes": 230757,
+    "duration_s": 14.39
+  },
+  "closing_after": {
+    "voice_id": "yMBZR4SLoc24wOJLWAB2",
+    "profile": "closing-warm",
+    "latency_ms": 1392.8,
+    "text": "Добре, тоді залишаємо ваш варіант. Завтра передамо на відправку. Гарного дня.",
+    "bytes": 100772,
+    "duration_s": 6.27
+  }
+}

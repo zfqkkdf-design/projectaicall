@@ -1,0 +1,41 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+ENV/
+
+# Runtime данные (1.4 ГБ!)
+.runtime/
+
+# Логи
+*.log
+logs/
+
+# Базы данных и данные
+data/
+*.db
+*.sqlite3
+
+# Временные файлы
+.tmp/
+.tmp-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Конфиги с секретами
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# Отчеты и большие JSON файлы (если не нужны в репозитории)
+*_report.json
+debug-*.md
+
+# Другие большие папки
+.dbg/
+uploads/

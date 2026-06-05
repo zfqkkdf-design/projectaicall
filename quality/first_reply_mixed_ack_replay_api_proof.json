@@ -1,0 +1,48 @@
+{
+  "realtime": {
+    "status_code": 200,
+    "elapsed_seconds": 1.554,
+    "payload": {
+      "transcript": "Да, я вас слушаю.",
+      "raw_transcript": "Так, я вас слухаю.",
+      "detected_language": "ru",
+      "validation_error": null,
+      "provider": "elevenlabs_realtime",
+      "first_partial_latency_ms": 643.7,
+      "first_committed_latency_ms": 815.9,
+      "final_transcript_latency_ms": 815.9
+    }
+  },
+  "baseline": {
+    "status_code": 200,
+    "elapsed_seconds": 16.326,
+    "payload": {
+      "transcript": "Так, я ось слухай.",
+      "raw_transcript": "Так, я ось слухай.",
+      "detected_language": "uk",
+      "validation_error": null,
+      "provider": "deepgram",
+      "first_partial_latency_ms": null,
+      "first_committed_latency_ms": null,
+      "final_transcript_latency_ms": null
+    }
+  },
+  "baseline_best_effort": {
+    "status_code": 200,
+    "elapsed_seconds": 10.569,
+    "payload": {
+      "transcript": "Так, я ось слухай.",
+      "raw_transcript": "Так, я ось слухай.",
+      "detected_language": "uk",
+      "validation_error": null,
+      "provider": "deepgram",
+      "first_partial_latency_ms": null,
+      "first_committed_latency_ms": null,
+      "final_transcript_latency_ms": null
+    }
+  },
+  "guardrail": {
+    "transcript": "Да, я вас слушаю.",
+    "unsafe_first_turn_ack": true
+  }
+}

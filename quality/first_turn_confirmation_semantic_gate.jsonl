@@ -1,0 +1,8 @@
+{"id":"semantic-gate-001","language":"uk","message":"Так.","expected_class":"confirmed_order_relevant","expected_action":"confirm_order","expected_order_confirmed":true}
+{"id":"semantic-gate-002","language":"uk","message":"Так, актуально.","expected_class":"confirmed_order_relevant","expected_action":"confirm_order","expected_order_confirmed":true}
+{"id":"semantic-gate-003","language":"ru","message":"Да.","expected_class":"confirmed_order_relevant","expected_action":"confirm_order","expected_order_confirmed":true}
+{"id":"semantic-gate-004","language":"uk","message":"Так, я вас слухаю.","expected_class":"listening_ack_only","expected_action":"clarify_order","expected_order_confirmed":false}
+{"id":"semantic-gate-005","language":"ru","message":"Так, я вас слушаю.","expected_class":"listening_ack_only","expected_action":"clarify_order","expected_order_confirmed":false}
+{"id":"semantic-gate-006","language":"ru","message":"Как я вас слушаю?","expected_class":"doubtful_asr_greeting","expected_action":"clarify_order","expected_order_confirmed":false}
+{"id":"semantic-gate-007","language":"ru","message":"Здравствуйте, я вас слушаю.","expected_class":"listening_ack_only","expected_action":"clarify_order","expected_order_confirmed":false}
+{"id":"semantic-gate-008","language":"uk","message":"Слухаю.","expected_class":"listening_ack_only","expected_action":"clarify_order","expected_order_confirmed":false}

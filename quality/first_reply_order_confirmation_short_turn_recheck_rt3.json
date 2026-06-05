@@ -1,0 +1,22 @@
+{
+  "case_id": "order-confirm-short-turn-recheck-rt3",
+  "case_kind": "controlled_live",
+  "session_dir": "/root/handoff_audit_20260524/ai_sales_call_full_handoff_20260524/project/.runtime/binotel-media-bridge-controlled-live-order-confirm-short-turn-recheck-rt3/sip-obs-live-controlled-rollout-order-confirm-short-turn-recheck-rt3-ef4952",
+  "source_session_dir": null,
+  "expected_action": "confirm_order",
+  "actual_action": "",
+  "action_ok": false,
+  "turn_index": 0,
+  "transcript": "",
+  "assistant_reply": "",
+  "audio_seen_to_transcript_seconds": null,
+  "transcript_to_session_reply_done_seconds": null,
+  "session_reply_done_to_audible_start_seconds": null,
+  "end_to_end_seconds": null,
+  "turn_payload": {},
+  "dial_target": "0662315413",
+  "order_id": "order-control-0662315413-865ca1",
+  "general_call_id": "gc-live-controlled-rollout-d6ae20",
+  "worker_error": null,
+  "rtp_sniffer_files": []
+}

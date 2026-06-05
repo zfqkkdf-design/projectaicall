@@ -1,0 +1,50 @@
+{
+  "delivery_prompt_natural": {
+    "voice_id": "yMBZR4SLoc24wOJLWAB2",
+    "profile": "natural",
+    "latency_ms": 1312.4,
+    "text": "Добре. Куди вам зручніше відправити: Новою поштою чи Укрпоштою?",
+    "bytes": 83635,
+    "duration_s": 5.2
+  },
+  "delivery_prompt_delivery_clear": {
+    "voice_id": "yMBZR4SLoc24wOJLWAB2",
+    "profile": "delivery-clear",
+    "latency_ms": 1363.8,
+    "text": "Добре. Куди вам зручніше відправити: Новою поштою чи Укрпоштою?",
+    "bytes": 79038,
+    "duration_s": 4.91
+  },
+  "upsell_prompt_natural": {
+    "voice_id": "yMBZR4SLoc24wOJLWAB2",
+    "profile": "natural",
+    "latency_ms": 2341.7,
+    "text": "Все, по доставці записала Новою поштою до Львова, поштомат 245. Є ще AirStyle Pro: має потужніший мотор і краще тримає укладку, доплата лише 500 гривень. Цікаво коротко?",
+    "bytes": 249983,
+    "duration_s": 15.6
+  },
+  "upsell_prompt_sales_soft": {
+    "voice_id": "yMBZR4SLoc24wOJLWAB2",
+    "profile": "sales-soft",
+    "latency_ms": 2373.5,
+    "text": "Все, по доставці записала Новою поштою до Львова, поштомат 245. Є ще AirStyle Pro: має потужніший мотор і краще тримає укладку, доплата лише 500 гривень. Цікаво коротко?",
+    "bytes": 246222,
+    "duration_s": 15.36
+  },
+  "closing_prompt_natural": {
+    "voice_id": "yMBZR4SLoc24wOJLWAB2",
+    "profile": "natural",
+    "latency_ms": 1323.8,
+    "text": "Добре, тоді залишаємо ваш варіант. Завтра передамо на відправку. Гарного дня.",
+    "bytes": 81128,
+    "duration_s": 5.04
+  },
+  "closing_prompt_closing_warm": {
+    "voice_id": "yMBZR4SLoc24wOJLWAB2",
+    "profile": "closing-warm",
+    "latency_ms": 1392.6,
+    "text": "Добре, тоді залишаємо ваш варіант. Завтра передамо на відправку. Гарного дня.",
+    "bytes": 92413,
+    "duration_s": 5.75
+  }
+}
